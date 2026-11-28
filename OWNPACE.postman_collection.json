@@ -1,0 +1,170 @@
+{
+  "info": {
+    "name": "OWNPACE Inventory CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Read the catalog",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 Read the catalog\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Catalog includes the Everyday Box Tee\", () => pm.expect(pm.response.json().map(p => p.sku)).to.include(\"OP-TEE-001\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create a product",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Canvas Cap\",\n  \"sku\": \"OP-POSTMAN-CAP\",\n  \"category\": \"Accessories\",\n  \"price\": 650,\n  \"stock\": 18\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201 Create a product\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"productId\", pm.response.json()._id);",
+              "pm.test(\"New stock is 18\", () => pm.expect(pm.response.json().stock).to.eql(18));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read the new product",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 Read the new product\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Returned SKU matches\", () => pm.expect(pm.response.json().sku).to.eql(\"OP-POSTMAN-CAP\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update product stock",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:8000/api/products/{{productId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Canvas Cap\",\n  \"sku\": \"OP-POSTMAN-CAP\",\n  \"category\": \"Accessories\",\n  \"price\": 650,\n  \"stock\": 24\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 Update product stock\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Stock changed to 24\", () => pm.expect(pm.response.json().stock).to.eql(24));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read the updated product",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 Read the updated product\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Saved stock is 24\", () => pm.expect(pm.response.json().stock).to.eql(24));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete the product",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:8000/api/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"204 Delete the product\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm the product was removed",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"404 Confirm the product was removed\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

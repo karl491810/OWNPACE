@@ -1,0 +1,41 @@
+
+.header {
+  background-color: #111111;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.header nav {
+  display: flex;
+  gap: 30px;
+}
+
+.header a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.header a:hover {
+  color: #999999;
+}
+
+.header-icons {
+  font-weight: bold;
+}
+
+.header .logo { font-size: 27px; letter-spacing: 2px; }
+@media (max-width: 560px) {
+  .header { flex-wrap: wrap; gap: 12px; }
+  .header nav { order: 3; flex-basis: 100%; gap: 20px; }
+}

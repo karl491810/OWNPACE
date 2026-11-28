@@ -1,0 +1,39 @@
+# OWNPACE
+
+OWNPACE is a streetwear catalog and product inventory application. React displays the catalog and management form, Express provides the products API, and MongoDB stores the records in the ownpace.products collection.
+
+## Run locally in Visual Studio Code
+
+1. Install Node.js 24 and MongoDB Community Server, then start MongoDB locally on port 27017.
+2. In a VS Code terminal, use the following commands from the project folder.
+
+   ```sh
+   cd Server
+   npm ci
+   npm run seed
+   npm start
+   ```
+
+3. In a second terminal, use the following commands from the project folder.
+
+   ```sh
+   cd client
+   npm ci
+   npm run dev
+   ```
+
+4. Open the URL shown by Vite and choose **Inventory**. Add a product, edit its stock or price, and use the confirmation prompt to delete it. The Shop section uses the same database records.
+
+Set `MONGODB_URI` and `MONGODB_DB` in the server environment if your MongoDB instance uses a different URI or database name. Seeding is optional and inserts three sample products by SKU. Leave Express on port 8000 when using the supplied Vite configuration.
+
+## Products API
+
+| Method | Path | Successful result |
+| --- | --- | --- |
+| GET | `/api/products` | 200 with the list |
+| GET | `/api/products/:id` | 200 with the product |
+| POST | `/api/products` | 201 with the new product |
+| PUT | `/api/products/:id` | 200 with the updated product |
+| DELETE | `/api/products/:id` | 204 with an empty body |
+
+POST and PUT accept JSON with `name`, `sku`, `category`, `price`, and `stock`. Prices are in Philippine pesos. Each SKU is unique, and stock is a nonnegative integer.

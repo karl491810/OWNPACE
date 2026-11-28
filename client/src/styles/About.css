@@ -1,0 +1,19 @@
+
+.about {
+  background-color: #eaeaea;
+  color: #111111;
+  padding: 90px 15%;
+  text-align: center;
+}
+
+.about h1 {
+  font-size: 35px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.about p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}

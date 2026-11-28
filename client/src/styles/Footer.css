@@ -1,0 +1,19 @@
+
+.footer {
+  background-color: #111111;
+  color: white;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.footer-content h2 {
+  font-size: 28px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.footer-content p {
+  color: #aaaaaa;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
