@@ -1,6 +1,9 @@
 const express = require('express');
 const { MongoClient } = require('mongodb');
-const products = require('./products');
+const productRouter = require('./routes/products');
+const { productCollection } = require('./models/product');
+const { categoryCollection } = require('./models/category');
+const databaseController = require('./controllers/database');
 
 const app = express();
 const port = Number(process.env.PORT ?? 8000);
@@ -8,13 +11,19 @@ const database = process.env.MONGODB_DB ?? 'ownpace';
 const mongo = new MongoClient(process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017', {
   serverSelectionTimeoutMS: 5000,
 });
-const collection = mongo.db(database).collection('products');
+const db = mongo.db(database);
 
 app.use(express.json());
 app.get('/', (_request, response) => response.json({ service: 'OWNPACE API' }));
-app.use('/api/products', products(collection));
+function registerRoutes(products, categories) {
+  app.use('/api/products', productRouter(products));
+  app.get('/api/categories', async (_request, response) => {
+    response.json(await categories.find().sort({ name: 1 }).toArray());
+  });
+  app.get('/api/database', databaseController(db, [products, categories]));
+}
 
-app.use((error, _request, response, _next) => {
+function handleError(error, _request, response, _next) {
   if (error.type === 'entity.parse.failed') {
     return response.status(400).json({ message: 'Enter valid JSON.' });
   }
@@ -23,14 +32,17 @@ app.use((error, _request, response, _next) => {
   }
   console.error(error);
   response.status(500).json({ message: 'The inventory request could not be completed.' });
-});
+}
 
 async function start() {
   await mongo.connect();
-  await collection.createIndex({ sku: 1 }, { unique: true });
+  const categories = await categoryCollection(db);
+  const products = await productCollection(db);
+  registerRoutes(products, categories);
+  app.use(handleError);
   const server = app.listen(port, '127.0.0.1', () => {
-    console.log(`MongoDB connected · ${database}.products`);
-    console.log(`OWNPACE API running at http://127.0.0.1:${port}`);
+    console.log(`MongoDB connected · ${database} (products, categories)`);
+    console.log(`OWNPACE API running at http://127.0.0.1:${server.address().port}`);
   });
   server.on('error', async (error) => {
     console.error(error.message);

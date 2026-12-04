@@ -1,0 +1,45 @@
+.db-page { min-height: 100vh; background: #ebeee8; color: #20241c; }
+.db-header { padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #222b1f; color: #fff; }
+.db-header a { color: inherit; font-size: .9rem; }
+.db-header a:first-child { font-size: 1.3rem; font-weight: 900; letter-spacing: -.06em; text-decoration: none; }
+.db-main { max-width: 1400px; margin: auto; padding: 28px 5% 38px; }
+.db-main-heading, .db-collection-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.db-main-heading { margin-bottom: 23px; }
+.db-main-heading h1 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.06em; }
+.db-main-heading p { margin-top: 6px; color: #52604d; }
+.db-main-heading p span { margin-inline: 5px; }
+.db-page button { background: #fff; color: #263423; border: 1px solid #c7cec1; border-radius: 5px; padding: 8px 12px; font: inherit; cursor: pointer; }
+.db-page button:hover { border-color: #667c5f; }
+.db-page :is(a, button):focus-visible { outline: 3px solid #5f9b46; outline-offset: 3px; }
+.db-grid { display: grid; grid-template-columns: 175px minmax(0, 1fr); gap: 20px; align-items: start; }
+.db-nav { padding: 11px; border: 1px solid #c7cec1; background: #f7f8f5; border-radius: 6px; }
+.db-nav h2 { font-size: .92rem; margin: 2px 3px 10px; }
+.db-nav button { display: flex; width: 100%; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .9rem; }
+.db-nav [aria-pressed="true"] { background: #dce8d6; border-color: #799472; font-weight: 700; }
+.db-collection-heading { margin-bottom: 12px; }
+.db-collection-heading h2 { font-family: ui-monospace, monospace; font-size: 1.45rem; }
+.db-collection-heading span { color: #4b5946; font-size: .9rem; }
+.db-model { display: grid; grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr); gap: 14px; margin-bottom: 14px; }
+.db-panel { background: #fff; border: 1px solid #d0d8ca; border-radius: 6px; overflow: auto; }
+.db-panel h3 { padding: 11px 12px 9px; font-size: 1rem; letter-spacing: -.02em; }
+.db-panel table { border-collapse: collapse; width: 100%; font-size: .86rem; text-align: left; }
+.db-panel :is(th, td) { padding: 7px 11px; border-top: 1px solid #e1e6dc; }
+.db-panel thead { background: #f4f6f1; }
+.db-panel tbody th { font-weight: 500; }
+.db-panel code { font-size: .94em; }
+.db-indexes ul { list-style: none; padding: 0 12px 10px; }
+.db-indexes li { display: flex; justify-content: space-between; gap: 7px; padding-block: 6px; border-bottom: 1px solid #e1e6dc; font-size: .84rem; }
+.db-indexes p, .db-empty { padding: 0 12px 12px; font-size: .87rem; color: #4b5946; line-height: 1.45; }
+.db-error { color: #90282a; margin-bottom: 14px; }
+
+@media (max-width: 850px) {
+  .db-grid { grid-template-columns: 135px minmax(0, 1fr); gap: 12px; }
+  .db-model { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .db-grid { grid-template-columns: minmax(0, 1fr); }
+  .db-nav { display: flex; align-items: center; gap: 6px; }
+  .db-nav h2 { margin: 0 4px 0 0; }
+  .db-nav button { margin: 0; }
+  .db-panel :is(th, td) { padding-inline: 7px; }
+}

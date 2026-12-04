@@ -2,10 +2,9 @@ import { useRef, useState } from 'react'
 import { formatPrice, requestProducts } from '../products'
 import '../styles/Inventory.css'
 
-const categories = ['Tops', 'Outerwear', 'Bottoms', 'Accessories']
 const emptyForm = { name: '', sku: '', category: '', price: '', stock: '' }
 
-function Inventory({ products, loading, loadError, onRetry, onSave, onRemove }) {
+function Inventory({ products, categories, loading, loadError, onRetry, onSave, onRemove }) {
   const [form, setForm] = useState(emptyForm)
   const [editingId, setEditingId] = useState(null)
   const [deleting, setDeleting] = useState(null)
@@ -76,7 +75,7 @@ function Inventory({ products, loading, loadError, onRetry, onSave, onRemove }) 
       <div className="inventory-content">
         <div className="inventory-heading">
           <h2>Product inventory</h2>
-          <p>Manage the products and stock shown in the OWNPACE catalog.</p>
+          <p>Manage the products and stock shown in the OWNPACE catalog. <a href="/database">View database</a></p>
         </div>
 
         {loadError && (
@@ -103,7 +102,7 @@ function Inventory({ products, loading, loadError, onRetry, onSave, onRemove }) 
                 <label htmlFor="product-category">Category</label>
                 <select id="product-category" name="category" value={form.category} onChange={change} required>
                   <option value="">Choose category</option>
-                  {categories.map((category) => <option key={category}>{category}</option>)}
+                  {categories.map(({ _id, name }) => <option key={_id}>{name}</option>)}
                 </select>
               </div>
               <div className="inventory-fields">

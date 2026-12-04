@@ -1,4 +1,6 @@
 const { MongoClient } = require('mongodb');
+const { categoryCollection } = require('./models/category');
+const { productCollection } = require('./models/product');
 
 const products = [
   { sku: 'OP-TEE-001', name: 'Everyday Box Tee', category: 'Tops', price: 890, stock: 32 },
@@ -11,8 +13,9 @@ async function seed() {
     serverSelectionTimeoutMS: 5000,
   });
   try {
-    const collection = mongo.db(process.env.MONGODB_DB ?? 'ownpace').collection('products');
-    await collection.createIndex({ sku: 1 }, { unique: true });
+    const db = mongo.db(process.env.MONGODB_DB ?? 'ownpace');
+    await categoryCollection(db);
+    const collection = await productCollection(db);
     const result = await collection.bulkWrite(products.map((product) => ({
       updateOne: { filter: { sku: product.sku }, update: { $setOnInsert: product }, upsert: true },
     })));

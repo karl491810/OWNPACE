@@ -4,20 +4,27 @@ import Footer from './navbar/Footer'
 import Home from './pages/Home'
 import Inventory from './pages/Inventory'
 import About from './pages/About'
-import { requestProducts, sortProducts } from './products'
+import { requestCategories, requestProducts, sortProducts } from './products'
 
 import './styles/App.css'
 
 function App() {
   const [products, setProducts] = useState([])
+  const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
   const [loadAttempt, setLoadAttempt] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
-    requestProducts('', { signal: controller.signal })
-      .then((items) => setProducts(sortProducts(items)))
+    Promise.all([
+      requestProducts('', { signal: controller.signal }),
+      requestCategories(controller.signal),
+    ])
+      .then(([items, categories]) => {
+        setProducts(sortProducts(items))
+        setCategories(categories)
+      })
       .catch((error) => {
         if (!controller.signal.aborted) setLoadError(error.message)
       })
@@ -46,7 +53,7 @@ function App() {
       <Header />
       <main>
         <Home products={products} loading={loading} loadError={loadError} />
-        <Inventory products={products} loading={loading} loadError={loadError}
+        <Inventory products={products} categories={categories} loading={loading} loadError={loadError}
           onRetry={retry} onSave={saveProduct} onRemove={removeProduct} />
         <About />
       </main>

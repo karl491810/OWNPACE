@@ -10,8 +10,8 @@ export function sortProducts(products) {
   )
 }
 
-export async function requestProducts(path = '', { method = 'GET', product, signal } = {}) {
-  const response = await fetch(`/api/products${path}`, {
+async function request(path, { method = 'GET', product, signal } = {}) {
+  const response = await fetch(`/api${path}`, {
     method,
     signal,
     ...(product && {
@@ -25,4 +25,16 @@ export async function requestProducts(path = '', { method = 'GET', product, sign
     throw new Error(result?.message || 'Could not reach the inventory. Try again.')
   }
   return result
+}
+
+export function requestProducts(path = '', options) {
+  return request(`/products${path}`, options)
+}
+
+export function requestCategories(signal) {
+  return request('/categories', { signal })
+}
+
+export function requestDatabase(signal) {
+  return request('/database', { signal })
 }
